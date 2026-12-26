@@ -1,0 +1,19 @@
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        HashMap<Character, Integer> ans1 = new HashMap<>();
+        HashMap<Character, Integer> ans2 = new HashMap<>();
+
+        for(int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            ans1.put(c, ans1.getOrDefault(c, 0)+1);
+        }
+        for(int j = 0; j < t.length(); j++) {
+            char d = t.charAt(j);
+            ans2.put(d, ans2.getOrDefault(d, 0)+1);
+        }
+        if(ans1.equals(ans2)) {
+            return true;
+        }
+        return false;
+    }
+}
